@@ -1,0 +1,248 @@
+
+.navi-launcher {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    border: none;
+    border-radius: 50%;
+    background: #16834a;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 9998;
+    box-shadow: 0 8px 25px rgba(10, 90, 45, 0.28);
+    transition: 0.3s;
+}
+
+.navi-launcher:hover {
+    transform: translateY(-4px);
+    background: #075d35;
+}
+
+.navi-online-dot {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #52d273;
+}
+
+.navi-window {
+    position: fixed;
+    right: 28px;
+    bottom: 105px;
+    width: 365px;
+    height: 510px;
+    max-height: calc(100vh - 130px);
+    background: white;
+    border: 1px solid #e4eee6;
+    border-radius: 18px;
+    box-shadow: 0 15px 55px rgba(20, 60, 35, 0.18);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "DM Sans", sans-serif;
+}
+
+.navi-window.open {
+    display: flex;
+    animation: naviAppear 0.25s ease;
+}
+
+@keyframes naviAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navi-header {
+    padding: 17px;
+    background: #08723e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navi-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navi-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: white;
+    color: #16834a;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.navi-profile h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.navi-profile p {
+    font-size: 10px;
+    opacity: 0.9;
+}
+
+.navi-profile p span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #75e69a;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.navi-close {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.navi-messages {
+    flex: 1;
+    padding: 17px;
+    overflow-y: auto;
+    background: #f8fcf9;
+}
+
+.navi-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.message-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #e4f5e9;
+    color: #16834a;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+}
+
+.message-bubble {
+    max-width: 85%;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #e7efe9;
+    border-radius: 4px 13px 13px 13px;
+    color: #435148;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.navi-message.user {
+    flex-direction: row-reverse;
+}
+
+.navi-message.user .message-avatar {
+    background: #16834a;
+    color: white;
+}
+
+.navi-message.user .message-bubble {
+    background: #16834a;
+    color: white;
+    border-color: #16834a;
+    border-radius: 13px 4px 13px 13px;
+}
+
+.navi-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 8px 0 15px 36px;
+}
+
+.navi-quick-actions button {
+    border: 1px solid #b9dec5;
+    background: white;
+    color: #16834a;
+    padding: 8px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.navi-quick-actions button:hover {
+    background: #eaf7ef;
+}
+
+.navi-input-area {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #e9f0eb;
+}
+
+.navi-input-area input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e0eae2;
+    border-radius: 22px;
+    padding: 12px 14px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.navi-input-area input:focus {
+    border-color: #16834a;
+}
+
+.navi-input-area button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #16834a;
+    color: white;
+    cursor: pointer;
+}
+
+.navi-disclaimer {
+    padding: 0 10px 10px;
+    text-align: center;
+    font-size: 9px;
+    color: #89958d;
+}
+
+@media (max-width: 480px) {
+    .navi-window {
+        right: 10px;
+        bottom: 85px;
+        width: calc(100vw - 20px);
+        height: min(510px, calc(100vh - 110px));
+    }
+
+    .navi-launcher {
+        right: 18px;
+        bottom: 18px;
+    }
+}
